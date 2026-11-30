@@ -22,7 +22,8 @@ the target "beauty number" (e.g. `#100000`, `#336666`, `#777777`) is about to be
 new-sniper/
 ├── sniper.py          # Main sniper — monitors + fires
 ├── monitor.py         # Lightweight monitor to watch the counter live
-├── find_gifts.py      # Scans your saved gifts and prints upgradable msg_id's
+├── find_gifts.py      # Scans your saved gifts: count per GIFT_ID + title, total upgradable
+├── get_msgids.py      # Prints the MSG_IDS list of upgradable gifts with your GIFT_ID
 ├── config.py          # Your credentials and parameters (not committed)
 └── config.example.py  # Template — copy to config.py and fill in
 ```
@@ -60,6 +61,13 @@ Edit `config.py`:
 
 ```bash
 python find_gifts.py
+```
+
+It prints a summary of all your saved gifts (`GIFT_ID`, count, title).
+Put the `GIFT_ID` of the gift you want to upgrade into `config.py`, then:
+
+```bash
+python get_msgids.py
 ```
 
 Copy the printed `MSG_IDS` list into `config.py`.
